@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-chocolate: #321708;
+  --color-coffee: #5a2a0a;
+  --color-cream: #f8ebdd;
+  --color-gold: #d9a441;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f8ebdd;
+  color: #321708;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: #f8ebdd;
+  color: #321708;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-chocolate-deep transition-all duration-300 hover:bg-gold-light hover:shadow-gold active:scale-[0.98];
+  }
+  .btn-chocolate {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-chocolate px-6 py-3 text-sm font-semibold text-cream transition-all duration-300 hover:bg-coffee active:scale-[0.98];
+  }
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/60 px-6 py-3 text-sm font-semibold text-gold transition-all duration-300 hover:bg-gold hover:text-chocolate-deep;
+  }
+  .luxury-card {
+    @apply rounded-2xl border border-chocolate/10 bg-cream-soft shadow-luxury transition-all duration-300;
+  }
+  .gold-divider {
+    @apply h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
